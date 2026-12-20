@@ -1,0 +1,17 @@
+{
+  "id": "smug",
+  "description": "Half-lidded eyes, raised side brow, knowing smirk",
+  "base_expr": "smug",
+  "eyelid_drop": 0.35,
+  "eye_scale": 0.9,
+  "mouth_shape": "smirk_right",
+  "brow_lift": 0.3,
+  "pupil_scale": 0.95,
+  "sweat_drop": false,
+  "reaction_fx": "none",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

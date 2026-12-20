@@ -1,0 +1,23 @@
+{
+  "id": "walk",
+  "description": "Confident full stride walk with torso bob & lean",
+  "base_act": "walk",
+  "torso_lean_rad": 0.06,
+  "vertical_bob": 0.05,
+  "head_tilt_deg": 0,
+  "left_arm_deg": {
+    "shoulder": 35,
+    "elbow": -35
+  },
+  "right_arm_deg": {
+    "shoulder": -35,
+    "elbow": 35
+  },
+  "walk_stride": {
+    "sw_mult": 42,
+    "up_mult": 58
+  },
+  "bounce_amp": 0.04,
+  "energy": "medium",
+  "blend_step_max": 0.02
+}

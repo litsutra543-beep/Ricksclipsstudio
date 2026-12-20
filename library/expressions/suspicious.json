@@ -1,0 +1,17 @@
+{
+  "id": "suspicious",
+  "description": "Narrow squint eyes, side-eye dart, tight straight line",
+  "base_expr": "smug",
+  "eyelid_drop": 0.55,
+  "eye_scale": 0.7,
+  "mouth_shape": "tight_line",
+  "brow_lift": 0.15,
+  "pupil_scale": 0.85,
+  "sweat_drop": false,
+  "reaction_fx": "dots",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

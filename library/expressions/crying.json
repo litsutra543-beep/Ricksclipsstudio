@@ -1,0 +1,17 @@
+{
+  "id": "crying",
+  "description": "Shut/glossy eyes, flowing tear drops, wobbly open frown",
+  "base_expr": "sad",
+  "eyelid_drop": 0.4,
+  "eye_scale": 0.8,
+  "mouth_shape": "cry_open",
+  "brow_lift": -0.5,
+  "pupil_scale": 0.9,
+  "sweat_drop": true,
+  "reaction_fx": "tears",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

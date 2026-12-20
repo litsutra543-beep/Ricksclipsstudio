@@ -1,0 +1,215 @@
+{
+  "count": 30,
+  "poses": [
+    {
+      "id": "idle",
+      "file": "idle.json",
+      "base_act": "idle",
+      "energy": "subtle",
+      "description": "Standing relaxed with subtle breathing bob"
+    },
+    {
+      "id": "walk",
+      "file": "walk.json",
+      "base_act": "walk",
+      "energy": "medium",
+      "description": "Confident full stride walk with torso bob & lean"
+    },
+    {
+      "id": "run",
+      "file": "run.json",
+      "base_act": "walk",
+      "energy": "high",
+      "description": "Fast forward lean run with pumping arms"
+    },
+    {
+      "id": "sprint",
+      "file": "sprint.json",
+      "base_act": "walk",
+      "energy": "high",
+      "description": "All-out frantic sprint, steep lean, high knees"
+    },
+    {
+      "id": "sneak",
+      "file": "sneak.json",
+      "base_act": "walk",
+      "energy": "low",
+      "description": "Tiptoe sneaky crouch, hunched shoulders, careful eye"
+    },
+    {
+      "id": "talk",
+      "file": "talk.json",
+      "base_act": "talk",
+      "energy": "medium",
+      "description": "Natural talking gesture with alternating open hands"
+    },
+    {
+      "id": "explain",
+      "file": "explain.json",
+      "base_act": "talk",
+      "energy": "medium",
+      "description": "Two-hand open palms teaching/explaining beat"
+    },
+    {
+      "id": "present",
+      "file": "present.json",
+      "base_act": "point",
+      "energy": "medium",
+      "description": "Showman side presentation toward prop/board"
+    },
+    {
+      "id": "point_right",
+      "file": "point_right.json",
+      "base_act": "point",
+      "energy": "medium",
+      "description": "Sharp right-arm point directly at hero object"
+    },
+    {
+      "id": "point_up",
+      "file": "point_up.json",
+      "base_act": "point",
+      "energy": "high",
+      "description": "Eureka finger up \u2014 big idea or twist beat"
+    },
+    {
+      "id": "point_screen",
+      "file": "point_screen.json",
+      "base_act": "point",
+      "energy": "medium",
+      "description": "Pointing slightly forward-up toward monitor/board"
+    },
+    {
+      "id": "wave",
+      "file": "wave.json",
+      "base_act": "cheer",
+      "energy": "medium",
+      "description": "Friendly raised hand wave side-to-side"
+    },
+    {
+      "id": "shrug",
+      "file": "shrug.json",
+      "base_act": "shrug",
+      "energy": "low",
+      "description": "Classic deadpan palms-up shrug, head tilt"
+    },
+    {
+      "id": "think",
+      "file": "think.json",
+      "base_act": "idle",
+      "energy": "low",
+      "description": "Hand on chin, other arm tucked, head tilted"
+    },
+    {
+      "id": "facepalm",
+      "file": "facepalm.json",
+      "base_act": "slump",
+      "energy": "medium",
+      "description": "Right palm slapped onto forehead in disbelief"
+    },
+    {
+      "id": "cross_arms",
+      "file": "cross_arms.json",
+      "base_act": "cross",
+      "energy": "low",
+      "description": "Confident / skeptical arms folded tight on chest"
+    },
+    {
+      "id": "hands_on_hips",
+      "file": "hands_on_hips.json",
+      "base_act": "flex",
+      "energy": "medium",
+      "description": "Power stance, elbows flared, proud chest"
+    },
+    {
+      "id": "flex",
+      "file": "flex.json",
+      "base_act": "flex",
+      "energy": "high",
+      "description": "Double-bicep comedic flex, heroic puff"
+    },
+    {
+      "id": "cheer",
+      "file": "cheer.json",
+      "base_act": "cheer",
+      "energy": "high",
+      "description": "Both arms high in victory V-shape"
+    },
+    {
+      "id": "celebrate_jump",
+      "file": "celebrate_jump.json",
+      "base_act": "bounce",
+      "energy": "high",
+      "description": "Full airborne jump with arms high and knees bent"
+    },
+    {
+      "id": "bounce",
+      "file": "bounce.json",
+      "base_act": "bounce",
+      "energy": "high",
+      "description": "Energetic upbeat bobbing rhythm, happy anticipation"
+    },
+    {
+      "id": "slump",
+      "file": "slump.json",
+      "base_act": "slump",
+      "energy": "low",
+      "description": "Defeated shoulders dropped, head hanging low"
+    },
+    {
+      "id": "panic",
+      "file": "panic.json",
+      "base_act": "bounce",
+      "energy": "high",
+      "description": "Flailing arms above head, rapid tremble, wide lean"
+    },
+    {
+      "id": "shock_lean_back",
+      "file": "shock_lean_back.json",
+      "base_act": "idle",
+      "energy": "high",
+      "description": "Dramatic recoil backward with hands raised defensively"
+    },
+    {
+      "id": "type_laptop",
+      "file": "type_laptop.json",
+      "base_act": "talk",
+      "energy": "medium",
+      "description": "Leaning in slightly, both forearms tapping keyboard"
+    },
+    {
+      "id": "hold_phone",
+      "file": "hold_phone.json",
+      "base_act": "talk",
+      "energy": "low",
+      "description": "Left hand relaxed, right hand holding phone at chest"
+    },
+    {
+      "id": "read_paper",
+      "file": "read_paper.json",
+      "base_act": "idle",
+      "energy": "low",
+      "description": "Both hands holding document/receipt in front of face"
+    },
+    {
+      "id": "carry_box",
+      "file": "carry_box.json",
+      "base_act": "push",
+      "energy": "medium",
+      "description": "Both arms wrapped forward carrying heavy prop/crate"
+    },
+    {
+      "id": "bow",
+      "file": "bow.json",
+      "base_act": "slump",
+      "energy": "low",
+      "description": "Polite deep forward bow with arms at sides"
+    },
+    {
+      "id": "sit_chair",
+      "file": "sit_chair.json",
+      "base_act": "idle",
+      "energy": "low",
+      "description": "Seated posture with bent knees and relaxed forearms"
+    }
+  ]
+}

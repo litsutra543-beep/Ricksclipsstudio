@@ -1,0 +1,23 @@
+{
+  "id": "sneak",
+  "description": "Tiptoe sneaky crouch, hunched shoulders, careful eye",
+  "base_act": "walk",
+  "torso_lean_rad": 0.14,
+  "vertical_bob": 0.03,
+  "head_tilt_deg": 6,
+  "left_arm_deg": {
+    "shoulder": 45,
+    "elbow": 55
+  },
+  "right_arm_deg": {
+    "shoulder": -20,
+    "elbow": -25
+  },
+  "walk_stride": {
+    "sw_mult": 24,
+    "up_mult": 32
+  },
+  "bounce_amp": 0.02,
+  "energy": "low",
+  "blend_step_max": 0.02
+}

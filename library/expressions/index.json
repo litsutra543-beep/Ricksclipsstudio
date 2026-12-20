@@ -1,0 +1,173 @@
+{
+  "count": 24,
+  "expressions": [
+    {
+      "id": "neutral",
+      "file": "neutral.json",
+      "base_expr": "neutral",
+      "reaction_fx": "none",
+      "description": "Calm baseline face, gentle lid, flat mouth"
+    },
+    {
+      "id": "deadpan",
+      "file": "deadpan.json",
+      "base_expr": "neutral",
+      "reaction_fx": "none",
+      "description": "Signature Ricks Clips dry stare, heavy flat eyelids"
+    },
+    {
+      "id": "happy",
+      "file": "happy.json",
+      "base_expr": "happy",
+      "reaction_fx": "none",
+      "description": "Warm relaxed smile, soft lifted brows"
+    },
+    {
+      "id": "grin",
+      "file": "grin.json",
+      "base_expr": "happy",
+      "reaction_fx": "sparkle",
+      "description": "Wide toothy grin, bright energized eyes"
+    },
+    {
+      "id": "laugh",
+      "file": "laugh.json",
+      "base_expr": "happy",
+      "reaction_fx": "motion_lines",
+      "description": "Eyes squeezed shut laughing hard, open smile"
+    },
+    {
+      "id": "proud",
+      "file": "proud.json",
+      "base_expr": "proud",
+      "reaction_fx": "shine",
+      "description": "Chin slightly up, confident curved smile"
+    },
+    {
+      "id": "smug",
+      "file": "smug.json",
+      "base_expr": "smug",
+      "reaction_fx": "none",
+      "description": "Half-lidded eyes, raised side brow, knowing smirk"
+    },
+    {
+      "id": "smirk",
+      "file": "smirk.json",
+      "base_expr": "smirk",
+      "reaction_fx": "none",
+      "description": "Subtle crooked smirk, playful darting pupils"
+    },
+    {
+      "id": "wink",
+      "file": "wink.json",
+      "base_expr": "wink",
+      "reaction_fx": "sparkle",
+      "description": "One eye closed playfully, cheeky smile"
+    },
+    {
+      "id": "excited",
+      "file": "excited.json",
+      "base_expr": "surprised",
+      "reaction_fx": "burst",
+      "description": "Wide sparkling eyes, raised brows, big open grin"
+    },
+    {
+      "id": "amazed",
+      "file": "amazed.json",
+      "base_expr": "surprised",
+      "reaction_fx": "stars",
+      "description": "Awe-struck wide pupils, small O-mouth"
+    },
+    {
+      "id": "surprised",
+      "file": "surprised.json",
+      "base_expr": "surprised",
+      "reaction_fx": "exclaim",
+      "description": "Sharp brow lift, round eyes, open oval mouth"
+    },
+    {
+      "id": "shocked",
+      "file": "shocked.json",
+      "base_expr": "surprised",
+      "reaction_fx": "double_exclaim",
+      "description": "Tiny pinpoint pupils, giant eye whites, tall O mouth"
+    },
+    {
+      "id": "jaw_drop",
+      "file": "jaw_drop.json",
+      "base_expr": "surprised",
+      "reaction_fx": "sweat_exclaim",
+      "description": "Maximum disbelief, jaw dropped low, huge eyes"
+    },
+    {
+      "id": "confused",
+      "file": "confused.json",
+      "base_expr": "worried",
+      "reaction_fx": "question",
+      "description": "One brow high, one low, wavy uncertain mouth"
+    },
+    {
+      "id": "suspicious",
+      "file": "suspicious.json",
+      "base_expr": "smug",
+      "reaction_fx": "dots",
+      "description": "Narrow squint eyes, side-eye dart, tight straight line"
+    },
+    {
+      "id": "skeptical",
+      "file": "skeptical.json",
+      "base_expr": "smirk",
+      "reaction_fx": "none",
+      "description": "Raised single brow, flat unimpressed mouth"
+    },
+    {
+      "id": "worried",
+      "file": "worried.json",
+      "base_expr": "worried",
+      "reaction_fx": "sweat",
+      "description": "Inner brows raised up, trembling wavy mouth"
+    },
+    {
+      "id": "scared",
+      "file": "scared.json",
+      "base_expr": "worried",
+      "reaction_fx": "sweat_lines",
+      "description": "Wide shaky eyes, shrunk pupils, tight grit frown"
+    },
+    {
+      "id": "panicked",
+      "file": "panicked.json",
+      "base_expr": "worried",
+      "reaction_fx": "alarm",
+      "description": "Rapid darting pinpoint pupils, screaming open mouth"
+    },
+    {
+      "id": "angry",
+      "file": "angry.json",
+      "base_expr": "angry",
+      "reaction_fx": "vein",
+      "description": "Steep V-brows, sharp stare, tight downturned mouth"
+    },
+    {
+      "id": "furious",
+      "file": "furious.json",
+      "base_expr": "angry",
+      "reaction_fx": "steam",
+      "description": "Deep red brow tension, gritted shouting teeth"
+    },
+    {
+      "id": "sad",
+      "file": "sad.json",
+      "base_expr": "sad",
+      "reaction_fx": "none",
+      "description": "Drooping outer brows, lowered gaze, small frown"
+    },
+    {
+      "id": "crying",
+      "file": "crying.json",
+      "base_expr": "sad",
+      "reaction_fx": "tears",
+      "description": "Shut/glossy eyes, flowing tear drops, wobbly open frown"
+    }
+  ]
+}

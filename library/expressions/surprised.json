@@ -1,0 +1,17 @@
+{
+  "id": "surprised",
+  "description": "Sharp brow lift, round eyes, open oval mouth",
+  "base_expr": "surprised",
+  "eyelid_drop": 0.0,
+  "eye_scale": 1.3,
+  "mouth_shape": "oval_o",
+  "brow_lift": 0.7,
+  "pupil_scale": 1.04,
+  "sweat_drop": false,
+  "reaction_fx": "exclaim",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

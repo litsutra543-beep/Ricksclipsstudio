@@ -1,0 +1,23 @@
+{
+  "id": "carry_box",
+  "description": "Both arms wrapped forward carrying heavy prop/crate",
+  "base_act": "push",
+  "torso_lean_rad": 0.08,
+  "vertical_bob": 0.03,
+  "head_tilt_deg": 4,
+  "left_arm_deg": {
+    "shoulder": 75,
+    "elbow": 30
+  },
+  "right_arm_deg": {
+    "shoulder": -75,
+    "elbow": -30
+  },
+  "walk_stride": {
+    "sw_mult": 26,
+    "up_mult": 36
+  },
+  "bounce_amp": 0.03,
+  "energy": "medium",
+  "blend_step_max": 0.02
+}

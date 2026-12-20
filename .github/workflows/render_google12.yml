@@ -1,0 +1,203 @@
+name: Render Ricks-Clips Short (Dynamic 30fps Parallel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video folder under src/videos/"
+        required: false
+        default: "03_google_12"
+      voice_path:
+        description: "Voiceover WAV/MP3 path inside repo"
+        required: false
+        default: "public/google12/voice.wav"
+      output_name:
+        description: "Output MP4 base name (no extension)"
+        required: false
+        default: "google_12_dollar_full_30fps"
+      total_frames:
+        description: "Total frames (0 = auto-detect from voiceover duration @ 30fps)"
+        required: false
+        default: "0"
+      look:
+        description: "Render look tier"
+        required: false
+        type: choice
+        options: ["lite", "full"]
+        default: "lite"
+      use_bgm:
+        description: "Mix soft auto-ducked BGM bed (public/bgm/bgm_tension_soft.wav)"
+        required: false
+        type: boolean
+        default: true
+      shards:
+        description: "Parallel GitHub runner shards"
+        required: false
+        default: "6"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.make.outputs.matrix }}
+      total_frames: ${{ steps.make.outputs.total_frames }}
+      duration_sec: ${{ steps.make.outputs.duration_sec }}
+    env:
+      VOICE_PATH: ${{ inputs.voice_path }}
+      REQUESTED_FRAMES: ${{ inputs.total_frames }}
+      SHARDS: ${{ inputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffprobe
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - id: make
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from decimal import Decimal, ROUND_CEILING
+
+          voice = os.environ["VOICE_PATH"]
+          requested_frames = int(os.environ["REQUESTED_FRAMES"])
+          shards = int(os.environ["SHARDS"])
+          if requested_frames < 0:
+              raise ValueError("total_frames must be 0 or greater")
+          if shards < 1:
+              raise ValueError("shards must be at least 1")
+
+          duration = Decimal(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries", "format=duration",
+              "-of", "default=noprint_wrappers=1:nokey=1", voice
+          ], text=True).strip())
+          if duration <= 0:
+              raise ValueError("voice_path must have a positive duration")
+
+          total = requested_frames or int(
+              (duration * 30).to_integral_value(rounding=ROUND_CEILING)
+          )
+          duration_sec = duration + Decimal("0.05")
+          chunk = (total + shards - 1) // shards
+          items = [
+              {"shard": i, "a": i * chunk, "b": min(total - 1, (i + 1) * chunk - 1)}
+              for i in range(shards)
+              if i * chunk < total
+          ]
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("matrix=" + json.dumps({"include": items}) + "\n")
+              output.write(f"total_frames={total}\n")
+              output.write(f"duration_sec={duration_sec:f}\n")
+          print(f"Plan: {total} frames ({duration}s) across {len(items)} shards")
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      VIDEO: ${{ inputs.video }}
+      REMOTION_LOOK: ${{ inputs.look }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps || true
+      - name: Bundle Remotion project
+        run: npx remotion bundle src/index.ts --out-dir ./bundle_out
+      - name: Render shard ${{ matrix.shard }} (${{ matrix.a }}-${{ matrix.b }})
+        run: |
+          mkdir -p frames
+          CHROME=$(find /home/runner/.cache/ms-playwright -type f -name chrome -print -quit 2>/dev/null || true)
+          if [ -z "$CHROME" ] && [ -x /usr/bin/google-chrome ]; then
+            CHROME=/usr/bin/google-chrome
+          fi
+          if [ -z "$CHROME" ]; then
+            echo "Could not find Playwright Chromium or /usr/bin/google-chrome" >&2
+            exit 1
+          fi
+          npx remotion render ./bundle_out Video frames \
+            --sequence --image-format=jpeg --jpeg-quality=90 \
+            --concurrency=2 --gl=swangle \
+            --browser-executable="$CHROME" \
+            --frames=${{ matrix.a }}-${{ matrix.b }} \
+            --timeout=180000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: frames/
+          retention-days: 2
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    env:
+      VIDEO: ${{ inputs.video }}
+      VOICE_PATH: ${{ inputs.voice_path }}
+      OUTPUT_NAME: ${{ inputs.output_name }}
+      USE_BGM: ${{ inputs.use_bgm }}
+      TOTAL_FRAMES: ${{ needs.plan.outputs.total_frames }}
+      DURATION_SEC: ${{ needs.plan.outputs.duration_sec }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Install ffmpeg and Python audio dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy
+      - uses: actions/download-artifact@v4
+        with:
+          path: all_frames
+          pattern: frames-*
+      - name: Sort frames, mix audio and assemble MP4
+        run: |
+          mkdir -p out sorted_frames
+          python3 - <<'PY'
+          import os, re, shutil
+
+          total_frames = int(os.environ["TOTAL_FRAMES"])
+          mapping = {}
+          for directory, _, files in os.walk("all_frames"):
+              for filename in files:
+                  match = re.search(r"(\d+)\.(jpe?g|png)$", filename, re.I)
+                  if match:
+                      frame = int(match.group(1))
+                      if frame in mapping:
+                          raise ValueError(f"Duplicate frame {frame}: {mapping[frame]} and {filename}")
+                      mapping[frame] = os.path.join(directory, filename)
+
+          expected = set(range(total_frames))
+          missing = sorted(expected - mapping.keys())
+          extra = sorted(mapping.keys() - expected)
+          if missing or extra:
+              raise ValueError(f"Frame set mismatch; missing={missing[:10]}, extra={extra[:10]}")
+
+          for frame in range(total_frames):
+              shutil.copyfile(mapping[frame], f"sorted_frames/f_{frame:05d}.jpeg")
+          print(f"Collected {len(mapping)} frames")
+          PY
+          npx tsx --tsconfig "src/videos/${VIDEO}/tsconfig.json" src/engine/tools/sfx_dump.ts out/cues.json
+          BGM_ARGS=()
+          if [ "$USE_BGM" = "true" ] && [ -f "public/bgm/bgm_tension_soft.wav" ]; then
+            BGM_ARGS=(--bgm public/bgm/bgm_tension_soft.wav --bgm-db -22)
+          fi
+          python3 src/engine/tools/mix_sfx.py \
+            "$VOICE_PATH" out/cues.json public/sfx out/mix.wav 0.30 "$DURATION_SEC" \
+            "${BGM_ARGS[@]}"
+          ffmpeg -y -framerate 30 -i sorted_frames/f_%05d.jpeg -i out/mix.wav \
+            -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p \
+            -c:a aac -b:a 192k -shortest \
+            "out/${OUTPUT_NAME}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.output_name }}
+          path: out/${{ inputs.output_name }}.mp4
+          retention-days: 7

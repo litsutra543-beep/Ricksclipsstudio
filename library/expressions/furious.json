@@ -1,0 +1,17 @@
+{
+  "id": "furious",
+  "description": "Deep red brow tension, gritted shouting teeth",
+  "base_expr": "angry",
+  "eyelid_drop": 0.3,
+  "eye_scale": 1.05,
+  "mouth_shape": "grit_shout",
+  "brow_lift": -0.8,
+  "pupil_scale": 0.8,
+  "sweat_drop": false,
+  "reaction_fx": "steam",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

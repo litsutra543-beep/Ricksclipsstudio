@@ -1,0 +1,23 @@
+{
+  "id": "bow",
+  "description": "Polite deep forward bow with arms at sides",
+  "base_act": "slump",
+  "torso_lean_rad": 0.32,
+  "vertical_bob": 0.0,
+  "head_tilt_deg": 18,
+  "left_arm_deg": {
+    "shoulder": 10,
+    "elbow": 10
+  },
+  "right_arm_deg": {
+    "shoulder": -10,
+    "elbow": -10
+  },
+  "walk_stride": {
+    "sw_mult": 0,
+    "up_mult": 0
+  },
+  "bounce_amp": 0.0,
+  "energy": "low",
+  "blend_step_max": 0.02
+}

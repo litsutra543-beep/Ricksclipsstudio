@@ -1,0 +1,23 @@
+{
+  "id": "sprint",
+  "description": "All-out frantic sprint, steep lean, high knees",
+  "base_act": "walk",
+  "torso_lean_rad": 0.26,
+  "vertical_bob": 0.12,
+  "head_tilt_deg": -4,
+  "left_arm_deg": {
+    "shoulder": 95,
+    "elbow": -90
+  },
+  "right_arm_deg": {
+    "shoulder": -85,
+    "elbow": 85
+  },
+  "walk_stride": {
+    "sw_mult": 85,
+    "up_mult": 95
+  },
+  "bounce_amp": 0.1,
+  "energy": "high",
+  "blend_step_max": 0.02
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sad",
+  "description": "Drooping outer brows, lowered gaze, small frown",
+  "base_expr": "sad",
+  "eyelid_drop": 0.25,
+  "eye_scale": 0.9,
+  "mouth_shape": "sad_frown",
+  "brow_lift": -0.35,
+  "pupil_scale": 0.95,
+  "sweat_drop": false,
+  "reaction_fx": "none",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

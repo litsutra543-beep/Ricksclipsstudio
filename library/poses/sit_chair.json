@@ -1,0 +1,23 @@
+{
+  "id": "sit_chair",
+  "description": "Seated posture with bent knees and relaxed forearms",
+  "base_act": "idle",
+  "torso_lean_rad": 0.02,
+  "vertical_bob": 0.0,
+  "head_tilt_deg": 0,
+  "left_arm_deg": {
+    "shoulder": 45,
+    "elbow": 38
+  },
+  "right_arm_deg": {
+    "shoulder": -45,
+    "elbow": -38
+  },
+  "walk_stride": {
+    "sw_mult": 0,
+    "up_mult": 0
+  },
+  "bounce_amp": 0.0,
+  "energy": "low",
+  "blend_step_max": 0.02
+}

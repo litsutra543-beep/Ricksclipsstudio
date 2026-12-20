@@ -1,0 +1,17 @@
+{
+  "id": "confused",
+  "description": "One brow high, one low, wavy uncertain mouth",
+  "base_expr": "worried",
+  "eyelid_drop": 0.1,
+  "eye_scale": 1.0,
+  "mouth_shape": "wavy",
+  "brow_lift": 0.45,
+  "pupil_scale": 0.95,
+  "sweat_drop": false,
+  "reaction_fx": "question",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

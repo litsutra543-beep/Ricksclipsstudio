@@ -1,0 +1,17 @@
+{
+  "id": "worried",
+  "description": "Inner brows raised up, trembling wavy mouth",
+  "base_expr": "worried",
+  "eyelid_drop": 0.1,
+  "eye_scale": 1.05,
+  "mouth_shape": "wavy_frown",
+  "brow_lift": 0.5,
+  "pupil_scale": 0.9,
+  "sweat_drop": true,
+  "reaction_fx": "sweat",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

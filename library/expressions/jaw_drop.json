@@ -1,0 +1,17 @@
+{
+  "id": "jaw_drop",
+  "description": "Maximum disbelief, jaw dropped low, huge eyes",
+  "base_expr": "surprised",
+  "eyelid_drop": 0.0,
+  "eye_scale": 1.5,
+  "mouth_shape": "jaw_drop",
+  "brow_lift": 1.0,
+  "pupil_scale": 0.5,
+  "sweat_drop": false,
+  "reaction_fx": "sweat_exclaim",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

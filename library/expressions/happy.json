@@ -1,0 +1,17 @@
+{
+  "id": "happy",
+  "description": "Warm relaxed smile, soft lifted brows",
+  "base_expr": "happy",
+  "eyelid_drop": 0.0,
+  "eye_scale": 1.05,
+  "mouth_shape": "smile",
+  "brow_lift": 0.2,
+  "pupil_scale": 1.0,
+  "sweat_drop": false,
+  "reaction_fx": "none",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}

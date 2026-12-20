@@ -1,0 +1,23 @@
+{
+  "id": "hands_on_hips",
+  "description": "Power stance, elbows flared, proud chest",
+  "base_act": "flex",
+  "torso_lean_rad": -0.04,
+  "vertical_bob": 0.01,
+  "head_tilt_deg": -3,
+  "left_arm_deg": {
+    "shoulder": 45,
+    "elbow": 72
+  },
+  "right_arm_deg": {
+    "shoulder": -45,
+    "elbow": -72
+  },
+  "walk_stride": {
+    "sw_mult": 0,
+    "up_mult": 0
+  },
+  "bounce_amp": 0.01,
+  "energy": "medium",
+  "blend_step_max": 0.02
+}

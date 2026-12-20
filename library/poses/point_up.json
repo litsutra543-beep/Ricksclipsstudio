@@ -1,0 +1,23 @@
+{
+  "id": "point_up",
+  "description": "Eureka finger up \u2014 big idea or twist beat",
+  "base_act": "point",
+  "torso_lean_rad": 0.0,
+  "vertical_bob": 0.02,
+  "head_tilt_deg": -5,
+  "left_arm_deg": {
+    "shoulder": 5,
+    "elbow": 10
+  },
+  "right_arm_deg": {
+    "shoulder": -145,
+    "elbow": -12
+  },
+  "walk_stride": {
+    "sw_mult": 0,
+    "up_mult": 0
+  },
+  "bounce_amp": 0.02,
+  "energy": "high",
+  "blend_step_max": 0.02
+}

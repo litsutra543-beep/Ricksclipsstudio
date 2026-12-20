@@ -1,0 +1,17 @@
+{
+  "id": "deadpan",
+  "description": "Signature Ricks Clips dry stare, heavy flat eyelids",
+  "base_expr": "neutral",
+  "eyelid_drop": 0.45,
+  "eye_scale": 0.9,
+  "mouth_shape": "tiny_frown",
+  "brow_lift": 0.0,
+  "pupil_scale": 0.85,
+  "sweat_drop": false,
+  "reaction_fx": "none",
+  "eye_dart_lx_mult": 26,
+  "dart_interval_sec": [
+    0.5,
+    0.9
+  ]
+}
